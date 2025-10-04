@@ -1,0 +1,6 @@
+[lobby_server]
+port = 47654
+
+[lobby_server.game_server_port_range]
+start = 47700
+end = 47800

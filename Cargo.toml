@@ -6,3 +6,4 @@ edition = "2024"
 [dependencies]
 bevy = "0.17"
 wtransport = { version = "0.6.1", features = ["self-signed", "dangerous-configuration"] }
+mlua = { version = "0.11.4", features = ["luau"]}
