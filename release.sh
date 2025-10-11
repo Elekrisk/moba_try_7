@@ -5,4 +5,4 @@ set -e
 
 
 echo "SSH:ing in to server..."
-ssh server "cd build_release && ./release.sh"
+ssh -t server "cd build_release && ./release.sh"
