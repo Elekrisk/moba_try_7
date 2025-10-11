@@ -1,13 +1,13 @@
 use anyhow::Result;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Default, Serialize, Deserialize)]
 pub struct Config {
     #[serde(default)]
     pub lobby_server: LobbyServer,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct LobbyServer {
     #[serde(default = "default_port")]
     pub port: u16,
@@ -24,7 +24,7 @@ impl Default for LobbyServer {
     }
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct PortRange {
     start: u16,
     end: u16,
@@ -48,3 +48,9 @@ pub fn read_config() -> Result<Config> {
 
     Ok(config)
 }
+
+pub fn write_config(config: &Config) -> Result<()> {
+    let config = toml::to_string(&config)?;
+    std::fs::write("./config.toml", config)?;
+    Ok(())
+} 

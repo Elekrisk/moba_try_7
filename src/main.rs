@@ -9,6 +9,8 @@ mod config;
 use bevy::prelude::*;
 use clap::Parser;
 
+use crate::config::Config;
+
 #[derive(Parser)]
 #[command(version)]
 struct Options {
@@ -40,11 +42,10 @@ struct LobbyServer {
 
 fn main() {
     let options = Options::parse();
-    let config = config::read_config().unwrap();
-
-    println!("{config:?}");
-
-    return;
+    if !std::fs::exists("./config.toml").unwrap_or(true) {
+        config::write_config(&Config::default()).unwrap();
+    }
+    let config = config::read_config();
 
     let mut app = App::new();
 
