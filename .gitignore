@@ -1,4 +1,8 @@
 /target
 /deploy_linux
 /deploy_windows
-config.toml
+/config.toml
+/linux-target
+/windows-target
+/linux.tar.gz
+/windows.7z
